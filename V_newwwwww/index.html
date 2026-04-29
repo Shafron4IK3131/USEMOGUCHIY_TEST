@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USEMOGUCHIY PLAN | Апгрейд Вашего Бизнеса</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Базовые стили и кастомные скроллбары */
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+            letter-spacing: 0.01em;
+        }
+
+        /* Скрываем скроллбар для эстетики, но оставляем функционал */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        /* Стили для мини-сайтов */
+        .mockup-window {
+            scrollbar-width: thin;
+        }
+        .mockup-window::-webkit-scrollbar {
+            width: 4px;
+        }
+        .mockup-window::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.1);
+        }
+        .mockup-window::-webkit-scrollbar-thumb {
+            background: rgba(0,0,0,0.3);
+            border-radius: 2px;
+        }
+
+        /* Убогий сайт (Блок 1) */
+        .bad-site {
+            font-family: "Comic Sans MS", "Chalkboard SE", "Marker Felt", sans-serif;
+            background-color: #ffff00;
+            color: #ff0000;
+            text-align: center;
+        }
+        .bad-site button {
+            background: #00ff00;
+            border: 5px dashed #0000ff;
+            color: #ff00ff;
+            animation: badPulse 0.5s infinite;
+        }
+        @keyframes badPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1) rotate(5deg); }
+            100% { transform: scale(1); }
+        }
+
+        /* Крутой сайт (Блок 3) */
+        .awesome-site {
+            background: radial-gradient(circle at top right, #1e1b4b, #000000);
+            color: #fff;
+        }
+        .awesome-btn {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+        .awesome-btn:hover {
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.8);
+            transform: translateY(-2px);
+        }
+        .floating-card {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .page-shell {
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+
+        /* Энергетический индикатор скролла */
+        #energyRail {
+            position: fixed;
+            right: 2.2rem;
+            top: 12vh;
+            width: 24px;
+            height: 76vh;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            z-index: 10;
+        }
+        #energyRail.active {
+            opacity: 1;
+        }
+        .energy-fill {
+            position: absolute;
+            right: 5px;
+            top: 0;
+            width: 14px;
+            height: 0%;
+            border-radius: 999px;
+            background: linear-gradient(to bottom, var(--rail-color, rgba(96,165,250,0.82)), rgba(96,165,250,0.18));
+            box-shadow: 0 0 28px rgba(96,165,250,0.45);
+            transition: background 1.1s ease, box-shadow 1.1s ease;
+        }
+        .energy-arrow {
+            position: absolute;
+            right: 0;
+            width: 24px;
+            height: 24px;
+            color: var(--arrow-color, #60a5fa);
+            filter: drop-shadow(0 0 14px rgba(96,165,250,0.45));
+            transform: translateY(0);
+            transition: color 0.6s ease, filter 0.6s ease;
+        }
+        .soft-float {
+            animation: softFloat 9s ease-in-out infinite;
+        }
+        @keyframes softFloat {
+            0% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(-10px) translateX(4px); }
+            100% { transform: translateY(0px) translateX(0px); }
+        }
+        .drift-card {
+            animation: cinematicDrift 14s ease-in-out infinite;
+        }
+        @keyframes cinematicDrift {
+            0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+            25% { transform: translate3d(6px, -10px, 0) rotate(0.8deg); }
+            50% { transform: translate3d(-8px, -4px, 0) rotate(-0.7deg); }
+            75% { transform: translate3d(5px, 8px, 0) rotate(0.6deg); }
+            100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+        }
+        .strategy-bg-blue {
+            background: linear-gradient(to bottom, #ffffff, #1d4ed8);
+        }
+        .strategy-bg-purple {
+            background: linear-gradient(to bottom, #ffffff, #7e22ce);
+        }
+        .strategy-bg-red {
+            background: linear-gradient(to bottom, #ffffff, #dc2626);
+        }
+        .hero-system-text {
+            font-size: clamp(1.05rem, 1.6vw, 1.45rem);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        .premium-upgrade-btn {
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            background: linear-gradient(140deg, rgba(30, 41, 59, 0.78), rgba(15, 23, 42, 0.88));
+            backdrop-filter: blur(8px);
+        }
+        .hero-avatar {
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.3), 0 0 42px rgba(59, 130, 246, 0.26);
+        }
+        .luxury-text-link {
+            color: rgba(255, 255, 255, 0.9);
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            transition: color 0.45s ease, opacity 0.45s ease;
+        }
+        .luxury-text-link:hover {
+            color: #ffffff;
+            opacity: 1;
+        }
+        .showcase-main-slider,
+        .coach-slider {
+            position: relative;
+            overflow: hidden;
+        }
+        .showcase-slide,
+        .coach-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transform: translateX(10%);
+            transition: opacity 1.4s ease, transform 1.6s ease, filter 1.2s ease;
+            filter: blur(5px);
+        }
+        .showcase-slide.active,
+        .coach-slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            filter: blur(0px);
+        }
+        .coach-slide {
+            transform: scale(1.04);
+        }
+        .coach-slide.active {
+            transform: scale(1);
+        }
+
+        /* Система частиц */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 9998;
+            animation: particleShatter 1.1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+        @keyframes particleShatter {
+            0% { 
+                transform: translate(0, 0) scale(1); 
+                opacity: 1; 
+            }
+            100% { 
+                transform: translate(var(--tx), var(--ty)) scale(0); 
+                opacity: 0; 
+            }
+        }
+
+        /* Эффект Блюра */
+        .blur-locked {
+            filter: blur(28px) grayscale(70%);
+            pointer-events: none;
+            user-select: none;
+            transition: filter 1.2s ease, opacity 1.2s ease;
+        }
+        .blur-unlocked {
+            filter: blur(0px) grayscale(0%);
+            pointer-events: auto;
+            user-select: auto;
+        }
+
+        /* Градиентный фон стратегии */
+        .strategy-bg {
+            background: linear-gradient(to bottom, #ffffff, #050505);
+            transition: opacity 1s ease;
+        }
+
+        .cinematic-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .cinematic-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .strategy-unlock-hint {
+            font-size: 0.78rem;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: rgba(226, 232, 240, 0.9);
+            text-shadow: 0 0 18px rgba(148, 163, 184, 0.5);
+        }
+        .strategy-unlock-hint strong {
+            color: #93c5fd;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Энергетический индикатор скролла -->
+    <div id="energyRail">
+        <div id="energyFill" class="energy-fill"></div>
+        <svg id="energyArrow" class="energy-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="2" x2="12" y2="22"></line>
+                <polyline points="19 15 12 22 5 15"></polyline>
+            </svg>
+    </div>
+
+    <div class="page-shell">
+
+    <!-- Первый Экран -->
+    <header class="min-h-screen flex flex-col justify-center relative overflow-hidden px-6 md:px-12 text-center md:text-left">
+        <!-- Декоративный фон -->
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-900/20 via-black to-black z-0"></div>
+        
+        <div class="relative z-10 max-w-6xl mx-auto w-full cinematic-reveal visible">
+            <h1 class="text-5xl md:text-7xl font-black mb-8 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-blue-300 to-indigo-500 drop-shadow-2xl">
+                USEMOGUCHIY PLAN
+            </h1>
+            <p class="text-lg md:text-2xl text-gray-300 mb-14 font-light leading-relaxed max-w-4xl">
+                Мы превращаем обычные бизнесы в цифровых монополистов через мощный визуальный и смысловой апгрейд.
+            </p>
+            
+            <div class="w-full flex flex-col md:flex-row items-stretch gap-5 md:gap-8 relative">
+                <div class="md:w-[66%] flex flex-col justify-center gap-4 px-2 md:px-0">
+                <h2 class="hero-system-text text-white/95 flex items-center justify-start">
+                    Как мы вас Апгрейдним?
+                </h2>
+                <button id="btnLearnMore" class="group relative z-20 w-fit py-4 px-7 rounded-xl text-white hero-system-text overflow-hidden transition-all duration-700 bg-sky-600 hover:border-blue-300/50 hover:bg-sky-900/95">
+                    <div class="absolute inset-0 bg-white/10 group-hover:translate-x-full -translate-x-full transition-transform duration-700 ease-out skew-x-12"></div>
+                    <span class="relative z-10 flex items-center justify-between gap-6">
+                        <span>УЗНАТЬ ПОДРОБНЕЕ</span>
+                    </span>
+                </button>
+                <button id="btnUpgrade" class="premium-upgrade-btn group relative z-20 w-fit py-4 px-7 rounded-xl text-white hero-system-text overflow-hidden transition-all duration-700 hover:border-blue-300/50 hover:bg-slate-900/95">
+                    <div class="absolute inset-0 bg-white/10 group-hover:translate-x-full -translate-x-full transition-transform duration-700 ease-out skew-x-12"></div>
+                    <span class="relative z-10 flex items-center justify-between gap-6">
+                        <span>АПГРЕЙДНУТЬ</span>
+                        <svg id="btnInnerArrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" class="opacity-80 transition-opacity duration-500">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <polyline points="19 12 12 19 5 12"></polyline>
+                        </svg>
+                    </span>
+                </button>
+                </div>
+                <div class="md:w-[34%] flex md:justify-end justify-start md:items-center pt-2">
+                    <div class="w-36 h-36 md:w-52 md:h-52 rounded-full overflow-hidden hero-avatar soft-float">
+                        <img src="images/ava.jpeg" alt="Аватар" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Блоки Сравнения -->
+    <div id="comparison-journey" class="relative">
+        
+        <!-- Блок 1: Белый (Плохо) -->
+        <section id="step1" class="min-h-screen bg-white text-black py-28 px-6 md:px-12 flex flex-col md:flex-row items-center gap-16">
+            <div class="md:w-1/2 cinematic-reveal">
+                <h3 class="text-3xl md:text-5xl font-black mb-7 uppercase leading-tight">
+                    Как делают <span class="text-red-500">абсолютно все</span> начинающие и даже продвинутые бизнесы свои сайты
+                </h3>
+                <p class="text-lg md:text-xl text-gray-600 leading-relaxed">
+                    Отсутствие вкуса, стоковые картинки, вырвиглазные цвета и полное непонимание пути клиента. Это не продает, это отпугивает.
+                </p>
+            </div>
+            <div class="md:w-1/2 w-full h-[560px] border-[10px] border-gray-200 rounded-3xl overflow-hidden shadow-2xl relative bg-gray-50 cinematic-reveal">
+                <!-- Mac UI Header -->
+                <div class="h-8 bg-gray-200 flex items-center px-4 gap-2 absolute top-0 w-full z-10">
+                    <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                </div>
+                <!-- Mockup Content -->
+                <div class="mockup-window bad-site h-full w-full overflow-y-auto pt-8 pb-10 px-4 relative">
+                    <marquee class="text-3xl font-bold bg-blue-500 text-white py-2 mb-8">ДОБРО ПОЖАЛОВАТЬ В КАЧАЛКУ У ВАСИ!!! САМЫЕ НИЗКИЕ ЦЕНЫ!!!</marquee>
+                    <h1 class="text-5xl font-black mb-8 underline decoration-wavy">СПОРТ ЭТО ЖИЗНЬ!!!</h1>
+                    <div class="flex justify-center mb-8">
+                        <div class="w-64 h-64 bg-gray-300 border-8 border-yellow-500 flex items-center justify-center text-6xl">🏋️‍♂️</div>
+                    </div>
+                    <p class="text-2xl mb-8 font-bold">Мы работаем с 1995 года. У нас есть гантели и штанги. Приходите.</p>
+                    <button class="text-3xl p-6 rounded-none cursor-pointer" onclick="event.preventDefault()">КУПИТЬ АБОНИМЕНТ СКИДКА 50%</button>
+                    <div class="mt-20 text-sm">Сайт зделан племянником за 500 рублей</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок 2: Серый (Обычный) -->
+        <section id="step2" class="min-h-screen bg-gray-200 text-gray-900 py-28 px-6 md:px-12 flex flex-col md:flex-row items-center gap-16">
+            <div class="md:w-1/2 cinematic-reveal">
+                <h3 class="text-3xl md:text-5xl font-black mb-7 uppercase leading-tight">
+                    Как делают <span class="text-green-600">обычные нанятые фрилансеры</span>
+                </h3>
+                <p class="text-lg md:text-xl text-gray-700 leading-relaxed">
+                    Шаблонно. Скучно. Как у всех. Сайт вроде бы работает, но не вызывает эмоций. Это просто визитка в интернете, которая теряется среди тысяч таких же.
+                </p>
+            </div>
+            <div class="md:w-1/2 w-full h-[560px] border-[10px] border-gray-300 rounded-3xl overflow-hidden shadow-2xl relative bg-white cinematic-reveal">
+                <div class="h-8 bg-gray-300 flex items-center px-4 gap-2 absolute top-0 w-full z-10">
+                    <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                </div>
+                <!-- Mockup Content -->
+                <div class="mockup-window h-full w-full overflow-y-auto pt-8 font-sans text-gray-800">
+                    <div class="flex justify-between items-center p-4 border-b border-gray-200 bg-gray-50">
+                        <div class="font-bold text-xl text-blue-600">ФитнесПлюс</div>
+                        <div class="flex gap-4 text-sm">
+                            <span class="cursor-pointer hover:text-blue-500">Главная</span>
+                            <span class="cursor-pointer hover:text-blue-500">Услуги</span>
+                            <span class="cursor-pointer hover:text-blue-500">Контакты</span>
+                        </div>
+                    </div>
+                    <div class="relative py-20 px-8 text-center bg-cover bg-center" style="background-image: url('images/zal_2.jpg');">
+                        <div class="absolute inset-0 bg-black/45"></div>
+                        <div class="relative z-10">
+                        <h1 class="text-4xl font-bold mb-4">Достигай целей с нами</h1>
+                        <p class="text-gray-200 mb-8">Современный фитнес клуб для всей семьи.</p>
+                        <button class="bg-blue-600 text-white px-6 py-2 rounded shadow hover:bg-blue-700" onclick="event.preventDefault()">Купить абонемент</button>
+                        </div>
+                    </div>
+                    <div class="p-8 grid grid-cols-2 gap-4">
+                        <div class="bg-white p-4 border rounded shadow-sm text-center">
+                            <div class="text-3xl mb-2">💪</div>
+                            <h3 class="font-bold">Купить абонемент</h3>
+                        </div>
+                        <div class="bg-white p-4 border rounded shadow-sm text-center">
+                            <div class="text-3xl mb-2">🏋️</div>
+                            <h3 class="font-bold">Нанять тренера</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок 3: Темно-синий (Мы) -->
+        <section id="step3" class="min-h-screen bg-slate-900 text-white py-28 px-6 md:px-12 flex flex-col md:flex-row items-center gap-16">
+            <div class="md:w-1/2 cinematic-reveal">
+                <h3 class="text-3xl md:text-5xl font-black mb-7 uppercase leading-tight">
+                    Как делаем <span class="text-blue-400">МЫ</span>
+                </h3>
+                <p class="text-lg md:text-xl text-gray-300 leading-relaxed">
+                    Сайт-аттракцион. Премиальный дизайн, глубокая психология продаж, мощные анимации. Ваш клиент влюбляется в продукт еще до покупки.
+                </p>
+            </div>
+            <div class="md:w-1/2 w-full h-[560px] border-[10px] border-slate-800 rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(59,130,246,0.3)] relative bg-black cinematic-reveal">
+                <div class="h-8 bg-slate-800 flex items-center px-4 gap-2 absolute top-0 w-full z-20 backdrop-blur-md bg-opacity-50">
+                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                </div>
+                <!-- Mockup Content -->
+                <div class="mockup-window awesome-site h-full w-full overflow-y-auto pt-8 relative">
+                    <!-- Background Elements -->
+                    <div class="absolute top-20 right-10 w-64 h-64 bg-blue-600 rounded-full mix-blend-screen filter blur-[80px] opacity-50"></div>
+                    <div class="absolute bottom-10 left-10 w-64 h-64 bg-purple-600 rounded-full mix-blend-screen filter blur-[80px] opacity-50"></div>
+                    <div class="absolute inset-0 z-[1] pointer-events-none">
+                        <div class="showcase-main-slider w-full h-full">
+                            <img src="images/zal_3.jpg" alt="Gym 1" class="showcase-slide active">
+                            <img src="images/zal_3_2.jpg" alt="Gym 2" class="showcase-slide">
+                            <img src="images/zal_3_3.jpg" alt="Gym 3" class="showcase-slide">
+                            <img src="images/zal_3_4.jpg" alt="Gym 4" class="showcase-slide">
+                            <img src="images/zal_3_5.jpg" alt="Gym 5" class="showcase-slide">
+                        </div>
+                    </div>
+                    
+                    <nav class="flex justify-between items-center p-4 md:p-5 relative z-10 border-b border-white/15 bg-black/35 backdrop-blur-md w-full absolute top-0 left-0 right-0">
+                        <div class="font-black text-xl tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">TITAN GYM</div>
+                        <div class="flex items-center gap-3 md:gap-4">
+                            <button class="text-[11px] md:text-xs tracking-[0.15em] uppercase text-white/85 hover:text-white transition-colors" onclick="event.preventDefault()">О НАС</button>
+                            <button class="text-[11px] md:text-xs tracking-[0.15em] uppercase text-white/85 hover:text-white transition-colors" onclick="event.preventDefault()">АБОНЕМЕНТ</button>
+                            <button class="text-[11px] md:text-xs tracking-[0.15em] uppercase text-white/85 hover:text-white transition-colors" onclick="event.preventDefault()">ТРЕНЕРСТВО</button>
+                            <button class="awesome-btn px-4 md:px-5 py-2 rounded-full font-bold text-[11px] md:text-xs tracking-[0.12em]" onclick="event.preventDefault()">ПРИСОЕДИНИТЬСЯ</button>
+                        </div>
+                    </nav>
+                    
+                    <div class="px-10 mt-24 relative z-10">
+                        <div class="flex gap-4 items-start">
+                            <div class="w-[67%] rounded-2xl bg-gradient-to-br from-white-900/75 via-white-700/50 to-white-500/30 p-5">
+                                <h1 class="text-5xl md:text-6xl font-white mb-5 leading-none text-white">
+                                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-red-500">УБЕРИ</span>
+                                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-green-500">СВОИ</span>
+                                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-blue-500">ГРАНИЦЫ</span>
+                                </h1>
+                                <p class="text-gray-200 max-w-sm mb-8 text-sm leading-relaxed">
+                                    Комплексный подход к заботе о своем теле и ментальном здоровье
+                                </p>
+                                <div class="flex gap-4">
+                            <div class="floating-card p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md w-1/2">
+                                <h3 class="font-bold text-base mb-1">Приходите на БЕСПЛАТНУЮ пробную тренировку</h3>
+                                <button class="mt-4 w-full py-2 rounded-lg bg-blue-600 text-white text-xs tracking-[0.12em] uppercase font-semibold hover:bg-blue-500 transition-colors" onclick="event.preventDefault()">ПОДРОБНЕЕ</button>
+                            </div>
+                            <div class="floating-card p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md w-1/2" style="animation-delay: -3s;">
+                                <h3 class="font-bold text-base mb-1">Подберем абонемент для вас</h3>
+                                <button class="mt-4 w-full py-2 rounded-lg bg-red-600 text-white text-xs tracking-[0.12em] uppercase font-semibold hover:bg-red-500 transition-colors" onclick="event.preventDefault()">ПОДОБРАТЬ</button>
+                            </div>
+                        </div>
+                            </div>
+                            <div class="w-[52%] h-[310px] rounded-2xl border border-white/15 bg-black/30 backdrop-blur-sm p-2">
+                                <div class="coach-slider w-full h-[82%] rounded-xl overflow-hidden">
+                                    <img src="images/tr_1.jpg" alt="Coach 1" class="coach-slide active">
+                                    <img src="images/tr_2.jfif" alt="Coach 2" class="coach-slide">
+                                    <img src="images/tr_3.jpg" alt="Coach 3" class="coach-slide">
+                                    <img src="images/tr_4.png" alt="Coach 4" class="coach-slide">
+                                    <img src="images/tr_5.jpg" alt="Coach 5" class="coach-slide">
+                                </div>
+                                <div class="h-[18%] flex items-center justify-center text-[11px] md:text-xs tracking-[0.18em] uppercase text-white/85 font-semibold">
+                                    НАШИ ТРЕНЕРА
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="h-20"></div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Блок Конфетка / Стратегия -->
+    <section id="strategy-wrapper" class="relative min-h-screen py-8">
+        
+        <!-- Большая Синяя Кнопка Конфетка -->
+        <div id="candyTriggerContainer" class="w-full">
+            <button id="candyBtn" class="w-screen ml-[calc(50%-50vw)] bg-blue-600 hover:bg-blue-500 transition-colors duration-700 text-white text-base md:text-2xl font-semibold py-7 md:py-9 shadow-[0_10px_30px_rgba(37,99,235,0.45)] flex items-center justify-center gap-4 group tracking-[0.08em]">
+                <span>Как Мы умудряемся делать такие КОНФЕТКИ?</span>
+                <span class="text-2xl md:text-3xl group-hover:scale-110 transition-transform duration-500">🍬🍬🍬🍬🍬</span>
+            </button>
+        </div>
+
+        <!-- Контейнер Стратегии -->
+        <div id="strategyContent" class="relative">
+            <!-- Закрепленный градиентный фон (появится после клика) -->
+            <div id="strategyStickyBg" class="h-screen w-full strategy-bg opacity-0 -z-10 absolute left-0 top-0"></div>
+
+            <!-- Контент стратегии -->
+            <div class="max-w-6xl mx-auto px-6 md:px-12 py-24 relative z-10">
+                
+                <!-- Оверлей Блюра до клика -->
+                <div id="mainBlurOverlay" class="absolute inset-0 z-40 backdrop-blur-[28px] bg-black/70 flex items-center justify-center cursor-pointer transition-all duration-[1400ms] rounded-3xl">
+                    <div class="text-center transition-transform duration-700">
+                        <span class="text-3xl md:text-6xl font-semibold text-white/90 tracking-[0.08em]">Тыкни на 🍬🍬🍬🍬🍬</span>
+                        <p class="text-white/60 mt-4 text-sm md:text-lg font-light">(Нажми на синюю кнопку сверху или сюда)</p>
+                    </div>
+                </div>
+
+                <!-- Пункты стратегии (изначально заблюрены) -->
+                <div id="strategyItemsContainer" class="space-y-10 blur-locked pt-20 pb-40">
+                    
+                    <!-- Пункт 1 -->
+                    <div class="strategy-point relative group cursor-pointer">
+                        <div class="point-overlay absolute inset-0 z-20 backdrop-blur-xl bg-black/55 rounded-3xl flex items-center justify-center transition-all duration-700 border border-white/10">
+                            <span class="strategy-unlock-hint">Открыть следующий шаг <strong>&gt;ТЫК&lt;</strong></span>
+                        </div>
+                        <div class="flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-10 p-8 rounded-3xl bg-black/80 border border-blue-500/30 shadow-[0_10px_45px_rgba(59,130,246,0.2)] overflow-hidden relative">
+                            <div class="absolute top-0 right-0 w-64 h-64 bg-blue-600/20 rounded-full blur-[80px]"></div>
+                            <div class="text-7xl md:text-[130px] font-black text-blue-400 leading-none opacity-80">01</div>
+                            <div class="hidden md:block w-1 h-32 bg-gradient-to-b from-blue-500 to-transparent rounded-full"></div>
+                            <div class="relative z-10">
+                                <h3 class="text-2xl md:text-4xl font-bold mb-4 text-blue-400">Глубокое погружение</h3>
+                                <p class="text-gray-400 text-base md:text-lg leading-relaxed">
+                                    Мы не рисуем кнопки. Мы изучаем ваш бизнес под микроскопом: конкуренты, боли целевой аудитории, скрытые преимущества. Строим фундамент, который невозможно разрушить.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Пункт 2 -->
+                    <div class="strategy-point relative group cursor-pointer">
+                        <div class="point-overlay absolute inset-0 z-20 backdrop-blur-xl bg-black/65 rounded-3xl flex items-center justify-center transition-all duration-700 border border-white/10">
+                            <span class="strategy-unlock-hint">Открыть следующий шаг <strong>&gt;ТЫК&lt;</strong></span>
+                        </div>
+                        <div class="flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-10 p-8 rounded-3xl bg-black/80 border border-purple-500/30 shadow-[0_10px_45px_rgba(168,85,247,0.2)] overflow-hidden relative">
+                            <div class="absolute top-0 right-0 w-64 h-64 bg-purple-600/20 rounded-full blur-[80px]"></div>
+                            <div class="text-7xl md:text-[130px] font-black text-purple-400 leading-none opacity-80">02</div>
+                            <div class="hidden md:block w-1 h-32 bg-gradient-to-b from-purple-500 to-transparent rounded-full"></div>
+                            <div class="relative z-10">
+                                <h3 class="text-2xl md:text-4xl font-bold mb-4 text-purple-400">Архитектура смыслов</h3>
+                                <p class="text-gray-400 text-base md:text-lg leading-relaxed">
+                                    Пишем тексты, которые читают. Создаем сценарий пути пользователя, где каждое слово и каждый блок ведут его к единственному логичному действию — покупке у вас.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Пункт 3 -->
+                    <div class="strategy-point relative group cursor-pointer">
+                        <div class="point-overlay absolute inset-0 z-20 backdrop-blur-xl bg-black/75 rounded-3xl flex items-center justify-center transition-all duration-700 border border-white/10">
+                            <span class="strategy-unlock-hint">Открыть следующий шаг <strong>&gt;ТЫК&lt;</strong></span>
+                        </div>
+                        <div class="flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-10 p-8 rounded-3xl bg-black/80 border border-red-500/30 shadow-[0_10px_45px_rgba(239,68,68,0.2)] overflow-hidden relative">
+                            <div class="absolute top-0 right-0 w-64 h-64 bg-red-600/20 rounded-full blur-[80px]"></div>
+                            <div class="text-7xl md:text-[130px] font-black text-red-400 leading-none opacity-80">03</div>
+                            <div class="hidden md:block w-1 h-32 bg-gradient-to-b from-red-500 to-transparent rounded-full"></div>
+                            <div class="relative z-10">
+                                <h3 class="text-2xl md:text-4xl font-bold mb-4 text-red-400">Визуальный оргазм</h3>
+                                <p class="text-gray-400 text-base md:text-lg leading-relaxed">
+                                    Добавляем премиальный дизайн, 3D элементы, микроанимации и вау-эффекты. Ваш сайт становится произведением цифрового искусства, оставляя конкурентов в каменном веке.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Финальный Блок (Анкета и Подвал) -->
+    <footer id="contactSection" class="relative bg-slate-900 pt-36 pb-24 px-6 md:px-12 overflow-hidden">
+        <!-- Декор -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-px bg-gradient-to-r from-transparent via-blue-500 to-transparent"></div>
+        <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-600 rounded-full mix-blend-screen filter blur-[100px] opacity-20 pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-6xl font-black mb-6 uppercase text-white tracking-tight">ТЕПЕРЬ <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-300 to-red-600">УЛУЧШИМ</span> ВАШ БИЗНЕС</h2>
+                <p class="text-lg md:text-xl text-blue-400 font-medium tracking-wide uppercase">ДЛЯ АПГРЕЙДА ЗАПОЛНИТЕ АНКЕТУ ДЛЯ СВЯЗИ СО МНОЙ</p>
+            </div>
+
+            <form class="bg-black/40 backdrop-blur-xl p-8 md:p-12 rounded-3xl border border-white/10 shadow-2xl mb-24" onsubmit="event.preventDefault(); alert('Анкета отправлена! Ожидайте апгрейда.');">
+                
+                <div class="mb-8">
+                    <label class="block text-gray-300 text-lg font-medium mb-3 pl-2">Как к вам обращаться?</label>
+                    <input type="text" required placeholder="Имя / Название компании" class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white text-lg focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors">
+                </div>
+
+                <div class="mb-8">
+                    <label class="block text-gray-300 text-lg font-medium mb-3 pl-2">Связь с вами (можно вписать несколько вариантов)</label>
+                    <input type="text" required placeholder="Телефон / Telegram / Email / WhatsApp" class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white text-lg focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors">
+                </div>
+
+                <div class="mb-10">
+                    <label class="block text-gray-300 text-lg font-medium mb-3 pl-2">Какую проблему надо устранить? Напишите все, что вас волнует. Мы подберем самое лучшее решение проблемы</label>
+                    <textarea required rows="5" placeholder="Текущий сайт не приносит лидов, выглядит старо, конкуренты обходят..." class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white text-lg focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors resize-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-6 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-black text-2xl uppercase tracking-widest hover:shadow-[0_0_40px_rgba(79,70,229,0.5)] transition-all hover:-translate-y-1 active:translate-y-0">
+                    ПОЛУЧИТЬ АПГРЕЙД
+                </button>
+            </form>
+
+            <!-- Соцсети -->
+            <div class="flex flex-col gap-6 border-t border-white/10 pt-10">
+                <div class="flex flex-col md:flex-row justify-between md:items-center gap-5">
+                    <div class="text-2xl font-semibold text-gray-200 uppercase tracking-[0.2em]">Связь со мной</div>
+                    <div class="flex flex-wrap gap-7 md:justify-end">
+                        <a href="#" class="luxury-text-link">E-Mail</a>
+                        <a href="#" class="luxury-text-link">G-Mail</a>
+                        <a href="#" class="luxury-text-link">Telegram</a>
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row justify-between md:items-center gap-5">
+                    <div class="text-2xl font-semibold text-gray-200 uppercase tracking-[0.2em]">Мои Соц Сети</div>
+                    <div class="flex flex-wrap gap-7 md:justify-end">
+                        <a href="#" class="luxury-text-link">Instagram</a>
+                        <a href="#" class="luxury-text-link">YouTube</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Система Частиц (Взрыв) ---
+            function createExplosion(x, y, color = '#3b82f6', count = 30, spread = 1.5) {
+                for(let i = 0; i < count; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('particle');
+                    
+                    // Случайный размер
+                    const size = Math.random() * 8 + 4;
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    
+                    // Делаем частицы кругами или квадратами
+                    if(Math.random() > 0.5) particle.style.borderRadius = '50%';
+                    
+                    particle.style.backgroundColor = color;
+                    particle.style.left = `${x}px`;
+                    particle.style.top = `${y}px`;
+                    
+                    const velocity = Math.random() * 150 + 50;
+                    
+                    // Разлет вниз, влево и вправо с более мягкой кинематикой
+                    const spreadAngle = (Math.random() - 0.5) * Math.PI * spread + Math.PI / 2; 
+                    
+                    const tx = Math.cos(spreadAngle) * velocity * 1.35;
+                    const ty = Math.sin(spreadAngle) * velocity + 90;
+                    
+                    particle.style.setProperty('--tx', `${tx}px`);
+                    particle.style.setProperty('--ty', `${ty}px`);
+                    
+                    document.body.appendChild(particle);
+                    
+                    setTimeout(() => particle.remove(), 1100);
+                }
+            }
+
+            // --- Интерактивный энергетический индикатор ---
+            const btnUpgrade = document.getElementById('btnUpgrade');
+            const btnLearnMore = document.getElementById('btnLearnMore');
+            const innerArrow = document.getElementById('btnInnerArrow');
+            const energyRail = document.getElementById('energyRail');
+            const energyFill = document.getElementById('energyFill');
+            const energyArrow = document.getElementById('energyArrow');
+            let isRailActive = false;
+            let lastScrollY = window.scrollY;
+            let hideTimer = null;
+            let currentArrowColor = '#60a5fa';
+
+            const sectionColors = {
+                step1: 'rgba(15, 23, 42, 0.82)',
+                step2: 'rgba(34, 197, 94, 0.82)',
+                step3: 'rgba(59, 130, 246, 0.82)',
+                'strategy-wrapper': 'rgba(239, 68, 68, 0.82)',
+                contactSection: 'rgba(248, 250, 252, 0.88)'
+            };
+
+            function extractSolidColor(rgbaColor) {
+                return rgbaColor.replace('0.82', '1').replace('0.88', '1');
+            }
+
+            function activateRail(fromButton = false) {
+                isRailActive = true;
+                energyRail.classList.add('active');
+                if (hideTimer) clearTimeout(hideTimer);
+                if (fromButton) {
+                    const btnRect = btnUpgrade.getBoundingClientRect();
+                    const railRect = energyRail.getBoundingClientRect();
+                    const yInRail = Math.max(0, Math.min(btnRect.bottom - railRect.top, railRect.height - 24));
+                    energyArrow.style.top = `${yInRail}px`;
+                }
+            }
+
+            function scheduleRailFade() {
+                if (hideTimer) clearTimeout(hideTimer);
+                hideTimer = setTimeout(() => {
+                    isRailActive = false;
+                    energyRail.classList.remove('active');
+                }, 1200);
+            }
+
+            function updateRailProgress() {
+                const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
+                const percent = Math.max(0, Math.min(progress * 100, 100));
+                energyFill.style.height = `${percent}%`;
+                const railHeight = energyRail.clientHeight - 24;
+                energyArrow.style.top = `${Math.max(0, Math.min((percent / 100) * railHeight, railHeight))}px`;
+            }
+
+            btnLearnMore.addEventListener('click', () => {
+                activateRail(true);
+                updateRailProgress();
+                document.getElementById('step1').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            btnUpgrade.addEventListener('click', () => {
+                innerArrow.style.opacity = '0';
+                activateRail(true);
+                updateRailProgress();
+                document.getElementById('contactSection').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            // Наблюдатель для изменения цвета стрелки и анимации появления
+            const observerOptions = { threshold: 0.4 };
+            const scrollObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    // Анимация появления блоков
+                    if(entry.isIntersecting && entry.target.classList.contains('cinematic-reveal')) {
+                        entry.target.classList.add('visible');
+                    }
+
+                    // Смена цвета энергетического следа в зависимости от секции
+                    if(entry.isIntersecting) {
+                        const id = entry.target.id;
+                        let rgbaColor = sectionColors[id];
+                        if (rgbaColor) {
+                            currentArrowColor = extractSolidColor(rgbaColor);
+                            energyFill.style.setProperty('--rail-color', rgbaColor);
+                            energyArrow.style.setProperty('--arrow-color', currentArrowColor);
+                            energyArrow.style.filter = `drop-shadow(0 0 14px ${rgbaColor})`;
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            // Наблюдаем за секциями
+            document.querySelectorAll('#step1, #step2, #step3, #strategy-wrapper, #contactSection').forEach(section => {
+                scrollObserver.observe(section);
+            });
+            // Наблюдаем за элементами для cinematic reveal
+            document.querySelectorAll('.cinematic-reveal').forEach(el => {
+                scrollObserver.observe(el);
+            });
+
+
+            function onScroll() {
+                const currentY = window.scrollY;
+                if (currentY > lastScrollY + 1 || currentY < lastScrollY - 1) {
+                    activateRail();
+                }
+                updateRailProgress();
+                scheduleRailFade();
+                lastScrollY = currentY;
+            }
+
+            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', updateRailProgress);
+            updateRailProgress();
+
+            // --- Логика "Конфетки" и Стратегии ---
+            let isStrategyUnlocked = false;
+            const candyBtn = document.getElementById('candyBtn');
+            const mainBlurOverlay = document.getElementById('mainBlurOverlay');
+            const strategyItemsContainer = document.getElementById('strategyItemsContainer');
+            const strategyStickyBg = document.getElementById('strategyStickyBg');
+            
+            // Предотвращение скролла внутри заблюренного блока до открытия (опционально, но просили "Нельзя взаимодействовать")
+            // Мы это решаем через pointer-events: none на blur-locked
+            
+            function unlockStrategy(e) {
+                if(isStrategyUnlocked) return;
+                isStrategyUnlocked = true;
+
+                // Получаем координаты клика для взрыва
+                let x = e.clientX;
+                let y = e.clientY;
+                if(e.touches && e.touches.length > 0) {
+                    x = e.touches[0].clientX;
+                    y = e.touches[0].clientY;
+                }
+                
+                createExplosion(x || window.innerWidth/2, y || window.innerHeight/2, '#ffffff', 180, 1.9);
+                
+                mainBlurOverlay.style.opacity = '0';
+                setTimeout(() => mainBlurOverlay.remove(), 1200);
+
+                // Включаем градиентный фон
+                strategyStickyBg.classList.remove('opacity-0');
+                
+                // Разрешаем кликать по пунктам (меняем класс)
+                strategyItemsContainer.classList.remove('blur-locked');
+                strategyItemsContainer.classList.add('blur-unlocked');
+
+                // Активируем индикатор как часть перехода
+                activateRail();
+                scheduleRailFade();
+
+                // Автоматически открываем первый шаг сразу после разблокировки
+                const firstPoint = strategyPoints[0];
+                if (firstPoint) {
+                    setTimeout(() => {
+                        revealStrategyPoint(firstPoint, x || window.innerWidth / 2, y || window.innerHeight / 2);
+                    }, 120);
+                }
+            }
+
+            candyBtn.addEventListener('click', unlockStrategy);
+            mainBlurOverlay.addEventListener('click', unlockStrategy);
+
+            // Логика открытия каждого пункта стратегии
+            const strategyPoints = document.querySelectorAll('.strategy-point');
+            function updateStrategyGradient(point) {
+                const number = point.querySelector('div.text-7xl');
+                if (!number) return;
+                const value = number.textContent.trim();
+                strategyStickyBg.classList.remove('strategy-bg-blue', 'strategy-bg-purple', 'strategy-bg-red');
+                if (value === '01') strategyStickyBg.classList.add('strategy-bg-blue');
+                if (value === '02') strategyStickyBg.classList.add('strategy-bg-purple');
+                if (value === '03') strategyStickyBg.classList.add('strategy-bg-red');
+            }
+
+            function revealStrategyPoint(point, x, y) {
+                const overlay = point.querySelector('.point-overlay');
+                if(!overlay || overlay.classList.contains('hidden-overlay')) return;
+
+                let particleColor = '#ffffff';
+                if(point.innerHTML.includes('text-blue-400')) particleColor = '#60a5fa';
+                else if(point.innerHTML.includes('text-purple-400')) particleColor = '#c084fc';
+                else if(point.innerHTML.includes('text-red-400')) particleColor = '#f87171';
+
+                createExplosion(x, y, particleColor, 90, 1.7);
+
+                overlay.style.opacity = '0';
+                overlay.classList.add('hidden-overlay');
+                setTimeout(() => overlay.remove(), 900);
+                updateStrategyGradient(point);
+            }
+
+            strategyPoints.forEach(point => {
+                point.addEventListener('click', (e) => {
+                    if(!isStrategyUnlocked) return;
+                    revealStrategyPoint(point, e.clientX, e.clientY);
+                });
+            });
+
+            // --- Слайдеры мини-сайта REDEFINE ---
+            const showcaseSlides = document.querySelectorAll('.showcase-slide');
+            let showcaseIndex = 0;
+            if (showcaseSlides.length > 1) {
+                setInterval(() => {
+                    showcaseSlides[showcaseIndex].classList.remove('active');
+                    showcaseIndex = (showcaseIndex + 1) % showcaseSlides.length;
+                    showcaseSlides[showcaseIndex].classList.add('active');
+                }, 4200);
+            }
+
+            const coachSlides = document.querySelectorAll('.coach-slide');
+            let coachIndex = 0;
+            if (coachSlides.length > 1) {
+                setInterval(() => {
+                    coachSlides[coachIndex].classList.remove('active');
+                    coachIndex = (coachIndex + 1) % coachSlides.length;
+                    coachSlides[coachIndex].classList.add('active');
+                }, 5000);
+            }
+
+        });
+    </script>
+</body>
+</html>
